@@ -1,0 +1,922 @@
+{
+  "name": "europe-immigration",
+  "title": "Immigration and Emigration by Country in Europe",
+  "description": "How many people move to and leave 35 European countries each year, going back as far as 1990, with net migration and rates per 1,000 residents. In 2024 1.3 million people moved to Spain, more than to any other EU country.",
+  "keywords": [
+    "immigration by country europe",
+    "net migration by country",
+    "emigration by country",
+    "immigration to spain",
+    "immigration to germany",
+    "eu immigration statistics",
+    "migration per 1000 inhabitants",
+    "eurostat migration data"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0. Source: Eurostat.",
+      "path": "https://ec.europa.eu/eurostat/web/main/help/copyright-notice"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Eurostat, Immigration by age and sex (migr_imm8)",
+      "path": "https://ec.europa.eu/eurostat/databrowser/view/migr_imm8/default/table"
+    },
+    {
+      "title": "Eurostat, Emigration by age and sex (migr_emi2)",
+      "path": "https://ec.europa.eu/eurostat/databrowser/view/migr_emi2/default/table"
+    },
+    {
+      "title": "Eurostat, Population change: demographic balance and crude rates (demo_gind)",
+      "path": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 450,
+    "gate": {
+      "minRows": 1020,
+      "key": [
+        "country",
+        "year"
+      ],
+      "dateField": "year",
+      "maxKeyLoss": 0,
+      "resources": {
+        "data/european-union.csv": {
+          "minRows": 12,
+          "key": [
+            "area",
+            "year"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/countries.csv",
+      "name": "countries",
+      "title": "Immigration, emigration and net migration, one row per country and year",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "country",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country name.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "iso2",
+            "type": "string",
+            "description": "Two-letter ISO country code."
+          },
+          {
+            "name": "iso3",
+            "type": "string",
+            "description": "Three-letter ISO country code."
+          },
+          {
+            "name": "eu_member",
+            "type": "boolean",
+            "description": "Whether the country is a member of the European Union now."
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Calendar year.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "immigration",
+            "type": "integer",
+            "description": "People who moved to the country during the year to live there for at least 12 months, whatever their nationality. Number. Blank where Eurostat has no figure."
+          },
+          {
+            "name": "emigration",
+            "type": "integer",
+            "description": "People who left the country during the year to live elsewhere for at least 12 months. Number. Blank where Eurostat has no figure."
+          },
+          {
+            "name": "net_migration",
+            "type": "integer",
+            "description": "Immigration minus emigration. Number. Blank if either is missing."
+          },
+          {
+            "name": "immigration_per_1000",
+            "type": "number",
+            "description": "Immigration per 1,000 people living there (average population of the year)."
+          },
+          {
+            "name": "emigration_per_1000",
+            "type": "number",
+            "description": "Emigration per 1,000 people living there (average population of the year)."
+          },
+          {
+            "name": "net_migration_per_1000",
+            "type": "number",
+            "description": "Net migration per 1,000 people living there (average population of the year)."
+          },
+          {
+            "name": "population",
+            "type": "integer",
+            "description": "Average population of the year, from Eurostat. Number of people."
+          },
+          {
+            "name": "immigration_status",
+            "type": "string",
+            "description": "Eurostat's flags on the immigration figure in words: break in series, estimated, provisional. Blank if none."
+          },
+          {
+            "name": "emigration_status",
+            "type": "string",
+            "description": "Eurostat's flags on the emigration figure in words: break in series, estimated, provisional. Blank if none."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/european-union.csv",
+      "name": "european-union",
+      "title": "The 27 EU countries added together, one row per year",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "area",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "area",
+            "type": "string",
+            "description": "The 27 countries now in the European Union, in every year. Moves from one EU country to another are counted here too.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Calendar year.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "immigration",
+            "type": "integer",
+            "description": "People who moved to an EU country during the year to live there for at least 12 months, whatever their nationality. Number. Blank where Eurostat has no figure."
+          },
+          {
+            "name": "emigration",
+            "type": "integer",
+            "description": "People who left an EU country during the year to live elsewhere for at least 12 months. Number. Blank where Eurostat has no figure."
+          },
+          {
+            "name": "net_migration",
+            "type": "integer",
+            "description": "Immigration minus emigration. Number. Blank if either is missing."
+          },
+          {
+            "name": "immigration_per_1000",
+            "type": "number",
+            "description": "Immigration per 1,000 people living there (average population of the year)."
+          },
+          {
+            "name": "emigration_per_1000",
+            "type": "number",
+            "description": "Emigration per 1,000 people living there (average population of the year)."
+          },
+          {
+            "name": "net_migration_per_1000",
+            "type": "number",
+            "description": "Net migration per 1,000 people living there (average population of the year)."
+          },
+          {
+            "name": "population",
+            "type": "integer",
+            "description": "Average population of the year, from Eurostat. Number of people."
+          },
+          {
+            "name": "immigration_status",
+            "type": "string",
+            "description": "Eurostat's flags on the immigration figure in words: break in series, estimated, provisional. Blank if none."
+          },
+          {
+            "name": "emigration_status",
+            "type": "string",
+            "description": "Eurostat's flags on the emigration figure in words: break in series, estimated, provisional. Blank if none."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "spain-germany",
+      "title": "1.3 million people moved to Spain in 2024, more than to any other EU country",
+      "description": "People moving to each country per year to live there for at least 12 months, whatever their nationality. Germany had 1.1 million, Italy 450,000 and France 440,000. Germany's two peaks are 2015, the year of the refugee arrivals, and 2022, the year Russia invaded Ukraine. Spain's method changed in 2021 and gives higher figures since.",
+      "resources": [
+        "countries"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "filter": {
+              "field": "country",
+              "oneOf": [
+                "Spain",
+                "Germany",
+                "Italy",
+                "France"
+              ]
+            }
+          },
+          {
+            "filter": "isValid(datum.immigration) && datum.immigration !== ''"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "x"
+          },
+          {
+            "calculate": "toNumber(datum.immigration) / 1000000",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.country === 'Spain' ? 'Spain' : datum.country === 'Germany' ? 'Germany' : datum.country === 'Italy' ? 'Italy' : datum.country === 'France' ? 'France' : ''",
+            "as": "lab"
+          },
+          {
+            "calculate": "datum.lab === 'Spain' ? 0 : datum.lab === 'Germany' ? 0 : datum.lab === 'Italy' ? -6 : datum.lab === 'France' ? 8 : 0",
+            "as": "ldy"
+          },
+          {
+            "filter": "datum.x >= 2009"
+          },
+          {
+            "window": [
+              {
+                "op": "lag",
+                "field": "x",
+                "as": "px"
+              }
+            ],
+            "sort": [
+              {
+                "field": "x"
+              }
+            ],
+            "groupby": [
+              "lab"
+            ]
+          },
+          {
+            "calculate": "isValid(datum.px) && datum.x - datum.px > 1.5 ? 1 : 0",
+            "as": "brk"
+          },
+          {
+            "window": [
+              {
+                "op": "sum",
+                "field": "brk",
+                "as": "seg"
+              }
+            ],
+            "sort": [
+              {
+                "field": "x"
+              }
+            ],
+            "groupby": [
+              "lab"
+            ]
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "x",
+            "type": "quantitative",
+            "title": null,
+            "axis": {
+              "grid": false,
+              "tickCount": 8,
+              "format": "d"
+            },
+            "scale": {
+              "nice": false,
+              "domainMax": 2024,
+              "domainMin": 2009
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.5
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "People moving in per year (millions)",
+                "scale": {
+                  "zero": true
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ".1f"
+                }
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Spain",
+                    "Germany",
+                    "Italy",
+                    "France"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#2563eb",
+                    "#c2410c",
+                    "#6b7280"
+                  ]
+                }
+              },
+              "detail": {
+                "field": "seg",
+                "type": "nominal"
+              },
+              "tooltip": [
+                {
+                  "field": "lab",
+                  "title": "Series"
+                },
+                {
+                  "field": "x",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "People moving in per year (millions)",
+                  "format": ",.2f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "count",
+                    "as": "nseg"
+                  }
+                ],
+                "groupby": [
+                  "lab",
+                  "seg"
+                ]
+              },
+              {
+                "filter": "datum.nseg === 1"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 22,
+              "opacity": 1
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "People moving in per year (millions)",
+                "scale": {
+                  "zero": true
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ".1f"
+                }
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Spain",
+                    "Germany",
+                    "Italy",
+                    "France"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#2563eb",
+                    "#c2410c",
+                    "#6b7280"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "max",
+                    "field": "x",
+                    "as": "lastx"
+                  }
+                ],
+                "groupby": [
+                  "lab"
+                ]
+              },
+              {
+                "filter": "datum.x - datum.lastx == 0"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "baseline": "middle",
+              "dx": 7,
+              "dy": {
+                "expr": "datum.ldy"
+              },
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "People moving in per year (millions)",
+                "scale": {
+                  "zero": true
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ".1f"
+                }
+              },
+              "text": {
+                "field": "lab"
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Spain",
+                    "Germany",
+                    "Italy",
+                    "France"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#2563eb",
+                    "#c2410c",
+                    "#6b7280"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "immigration-rate",
+      "title": "For its size, Malta has the EU's highest immigration: 60 people per 1,000 residents",
+      "description": "People moving in during 2024 per 1,000 residents, for the 27 EU countries. Cyprus, Luxembourg and Portugal follow. Spain is fifth with 26, about twice the rate of Germany and three to four times that of Italy and France. Slovakia is lowest, but does not count Ukrainians under temporary protection; nor does Poland.",
+      "resources": [
+        "countries"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": {
+          "step": 21
+        },
+        "transform": [
+          {
+            "filter": "datum.year == 2024 && (datum.eu_member == 'true' || datum.eu_member === true)"
+          },
+          {
+            "filter": "isValid(datum.immigration_per_1000) && datum.immigration_per_1000 !== ''"
+          },
+          {
+            "calculate": "(toNumber(datum.immigration_per_1000)) / 1",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.country",
+            "as": "lab"
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "lab",
+            "type": "nominal",
+            "title": null,
+            "sort": {
+              "field": "v",
+              "op": "max",
+              "order": "descending"
+            },
+            "axis": {
+              "ticks": false,
+              "domain": false,
+              "labelLimit": 220,
+              "labelFontSize": 12
+            }
+          },
+          "x": {
+            "field": "v",
+            "type": "quantitative",
+            "title": "People moving in per 1,000 residents, 2024",
+            "axis": {
+              "tickCount": 6,
+              "grid": false
+            },
+            "scale": {
+              "domainMax": 65
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "color": {
+                "condition": {
+                  "test": {
+                    "field": "lab",
+                    "oneOf": [
+                      "Malta",
+                      "Spain"
+                    ]
+                  },
+                  "value": "#111827"
+                },
+                "value": "#b6bcc6"
+              },
+              "tooltip": [
+                {
+                  "field": "lab",
+                  "title": "Country"
+                },
+                {
+                  "field": "v",
+                  "title": "People moving in per 1,000 residents, 2024",
+                  "format": ".0f"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": {
+                "expr": "datum.v < 0 ? 'right' : 'left'"
+              },
+              "dx": {
+                "expr": "datum.v < 0 ? -5 : 5"
+              },
+              "fontSize": 12,
+              "color": "#111827"
+            },
+            "encoding": {
+              "text": {
+                "field": "v",
+                "type": "quantitative",
+                "format": ".0f"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "eu-total",
+      "title": "Moves to EU countries fell from 7.3 million in 2022 to 5.9 million in 2024",
+      "description": "People moving to and from the 27 EU countries per year, added together. Moves between EU countries are included: about 1.5 million of the 2024 arrivals came from another EU country. Departures rose by 760,000 between 2019 and 2024, but 370,000 of that is Spain, whose departures jumped in 2021 when it changed how it counts.",
+      "resources": [
+        "european-union"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "fold": [
+              "immigration",
+              "emigration"
+            ],
+            "as": [
+              "series",
+              "val"
+            ]
+          },
+          {
+            "filter": {
+              "field": "series",
+              "oneOf": [
+                "immigration",
+                "emigration"
+              ]
+            }
+          },
+          {
+            "filter": "isValid(datum.immigration) && datum.immigration !== ''"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "x"
+          },
+          {
+            "calculate": "toNumber(datum.val) / 1000000",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.series === 'immigration' ? 'Moving in' : datum.series === 'emigration' ? 'Moving out' : ''",
+            "as": "lab"
+          },
+          {
+            "calculate": "datum.lab === 'Moving in' ? 0 : datum.lab === 'Moving out' ? 0 : 0",
+            "as": "ldy"
+          },
+          {
+            "filter": "datum.x >= 2013"
+          },
+          {
+            "window": [
+              {
+                "op": "lag",
+                "field": "x",
+                "as": "px"
+              }
+            ],
+            "sort": [
+              {
+                "field": "x"
+              }
+            ],
+            "groupby": [
+              "lab"
+            ]
+          },
+          {
+            "calculate": "isValid(datum.px) && datum.x - datum.px > 1.5 ? 1 : 0",
+            "as": "brk"
+          },
+          {
+            "window": [
+              {
+                "op": "sum",
+                "field": "brk",
+                "as": "seg"
+              }
+            ],
+            "sort": [
+              {
+                "field": "x"
+              }
+            ],
+            "groupby": [
+              "lab"
+            ]
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "x",
+            "type": "quantitative",
+            "title": null,
+            "axis": {
+              "grid": false,
+              "tickCount": 8,
+              "format": "d"
+            },
+            "scale": {
+              "nice": false,
+              "domainMax": 2024,
+              "domainMin": 2013
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.5
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "People per year (millions)",
+                "scale": {
+                  "zero": true
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ".0f"
+                }
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Moving in",
+                    "Moving out"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#2563eb"
+                  ]
+                }
+              },
+              "detail": {
+                "field": "seg",
+                "type": "nominal"
+              },
+              "tooltip": [
+                {
+                  "field": "lab",
+                  "title": "Series"
+                },
+                {
+                  "field": "x",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "People per year (millions)",
+                  "format": ",.1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "count",
+                    "as": "nseg"
+                  }
+                ],
+                "groupby": [
+                  "lab",
+                  "seg"
+                ]
+              },
+              {
+                "filter": "datum.nseg === 1"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 22,
+              "opacity": 1
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "People per year (millions)",
+                "scale": {
+                  "zero": true
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ".0f"
+                }
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Moving in",
+                    "Moving out"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#2563eb"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "max",
+                    "field": "x",
+                    "as": "lastx"
+                  }
+                ],
+                "groupby": [
+                  "lab"
+                ]
+              },
+              {
+                "filter": "datum.x - datum.lastx == 0"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "baseline": "middle",
+              "dx": 7,
+              "dy": {
+                "expr": "datum.ldy"
+              },
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "People per year (millions)",
+                "scale": {
+                  "zero": true
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ".0f"
+                }
+              },
+              "text": {
+                "field": "lab"
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Moving in",
+                    "Moving out"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#2563eb"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

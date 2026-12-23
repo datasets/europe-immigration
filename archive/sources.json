@@ -1,0 +1,24 @@
+{
+  "retrieved": "2026-12-23",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+  "files": [
+    {
+      "name": "immigration.csv",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/MIGR_IMM8/A..TOTAL.NR.T.?format=SDMX-CSV",
+      "bytes": 156524,
+      "sha256": "86ae7180914f3a5fd6b1d12e864c5f93eff3fcb7f35a422b618dca23734df584"
+    },
+    {
+      "name": "emigration.csv",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/MIGR_EMI2/A.TOTAL..NR.T.?format=SDMX-CSV",
+      "bytes": 153509,
+      "sha256": "5fcc86adb314a97fd796031a66272bedec3efd038b018f5d082d090a523c02ec"
+    },
+    {
+      "name": "population.csv",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/DEMO_GIND/A.AVG.?format=SDMX-CSV",
+      "bytes": 204110,
+      "sha256": "e579143c40847a13b095113e0946ef3c2cdd71ed33eca8826541bc058ca37a49"
+    }
+  ]
+}
